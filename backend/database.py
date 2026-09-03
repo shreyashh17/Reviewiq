@@ -4,6 +4,9 @@ import json
 class LocalDBStore:
     """In-memory & JSON file persistent store for ReviewIQ when MongoDB server is offline."""
     def __init__(self, data_file="backend_data_store.json"):
+        if not os.path.isabs(data_file):
+            base_dir = os.path.dirname(os.path.abspath(__file__))
+            data_file = os.path.join(base_dir, data_file)
         self.data_file = data_file
         self.data = {
             "products": [],
@@ -44,7 +47,7 @@ class LocalDBStore:
             with open(self.data_file, 'w', encoding='utf-8') as f:
                 json.dump(self.data, f, indent=2, default=str)
         except Exception as e:
-            print(f"[LocalDB] Save failed: {e}")
+            print(f"[LocalDB] Save skipped/failed (read-only filesystem or error): {e}")
 
     def get_collection(self, collection_name):
         if collection_name not in self.data:
