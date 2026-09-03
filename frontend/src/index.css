@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-obsidian: #0B0B0D;
+    --text-bone: #F5F2EA;
+    --accent-lime: #C7FF3D;
+    --accent-violet: #7C3AED;
+    --sentiment-red: #FF5C5C;
+    --sentiment-blue: #4CC9F0;
+    --muted-grey: #8B8B93;
+    --border-grey: #25252B;
+  }
+
+  body {
+    background-color: var(--bg-obsidian);
+    color: var(--text-bone);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Syne', sans-serif;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'Space Grotesk', monospace;
+  }
+}
+
+/* Custom Editorial Styling Utilities */
+.bg-obsidian { background-color: #0B0B0D; }
+.bg-obsidian-card { background-color: #121216; }
+.bg-bone { background-color: #F5F2EA; }
+.text-bone { color: #F5F2EA; }
+.text-lime { color: #C7FF3D; }
+.bg-lime { background-color: #C7FF3D; }
+.border-grey { border-color: #25252B; }
+.text-muted { color: #8B8B93; }
+
+/* Brutalist sharp card */
+.editorial-card {
+  background: #121216;
+  border: 1px solid #25252B;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-card:hover {
+  border-color: #C7FF3D;
+  transform: translateY(-2px);
+}
+
+.editorial-card-light {
+  background: #F5F2EA;
+  color: #0B0B0D;
+  border: 1px solid #25252B;
+}
+
+/* Electric Lime Button */
+.btn-lime {
+  background-color: #C7FF3D;
+  color: #0B0B0D;
+  font-family: 'Space Grotesk', monospace;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 0.2s ease;
+}
+
+.btn-lime:hover {
+  background-color: #d6ff66;
+  box-shadow: 0 0 20px rgba(199, 255, 61, 0.35);
+  transform: translateY(-1px);
+}
+
+/* Secondary Wireframe Button */
+.btn-outline {
+  border: 1px solid #25252B;
+  color: #F5F2EA;
+  font-family: 'Space Grotesk', monospace;
+  font-weight: 600;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+.btn-outline:hover {
+  border-color: #C7FF3D;
+  color: #C7FF3D;
+  background-color: rgba(199, 255, 61, 0.05);
+}
+
+/* Hand-drawn underline annotation effect */
+.hand-annotation {
+  position: relative;
+  display: inline-block;
+}
+
+.hand-annotation::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 3px;
+  background: #C7FF3D;
+  border-radius: 2px;
+  transform: rotate(-1deg);
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
