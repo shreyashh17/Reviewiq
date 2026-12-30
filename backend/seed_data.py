@@ -369,4 +369,8 @@ def seed_database_if_empty():
             
         print(f"[Seed] Successfully seeded {len(prods)} products and {len(revs)} reviews!")
         return len(prods), len(revs)
-    return existing_count, rev_col.count_documents()
+    # Model objects are in memory and must be restored after each restart.
+    revs = rev_col.find()
+    if len(revs) >= 10 and not MODEL_MANAGER.is_trained:
+        MODEL_MANAGER.train_and_eval([r["review_text"] for r in revs], [r.get("sentiment", "Neutral") for r in revs])
+    return existing_count, len(revs)
