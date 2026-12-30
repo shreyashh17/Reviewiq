@@ -13,23 +13,8 @@ class LocalDBStore:
             "reviews": [],
             "aspect_analysis": [],
             "models_metadata": [],
-            "users": [
-                {
-                    "username": "admin",
-                    "password_hash": "admin123",
-                    "role": "admin"
-                }
-            ],
-            "settings": {
-                "active_model": "Logistic Regression",
-                "aspect_weights": {
-                    "rating": 0.25,
-                    "sentiment": 0.35,
-                    "aspects": 0.20,
-                    "reliability": 0.10,
-                    "recency": 0.10
-                }
-            }
+            "users": [],
+            "settings": []
         }
         self.load()
 
@@ -39,6 +24,9 @@ class LocalDBStore:
                 with open(self.data_file, 'r', encoding='utf-8') as f:
                     content = json.load(f)
                     self.data.update(content)
+                    if isinstance(self.data.get("settings"), dict):
+                        self.data["settings"] = [{"key": "config", **self.data["settings"]}]
+                    self.data["users"] = []
             except Exception as e:
                 print(f"[LocalDB] Could not load file: {e}")
 
