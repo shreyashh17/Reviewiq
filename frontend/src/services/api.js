@@ -7,6 +7,15 @@ const API = axios.create({
   },
 });
 
+// Admin key is entered by the operator, never embedded in the bundle.
+API.interceptors.request.use(config => {
+  const path = config.url || '';
+  const protectedWrite = (path.startsWith('/admin/') || ['/reviews/upload', '/reviews/amazon-import'].includes(path)) && config.method !== 'get';
+  if (protectedWrite && sessionStorage.getItem('reviewiq_admin_key')) {
+    config.headers['X-Admin-Key'] = sessionStorage.getItem('reviewiq_admin_key');
+  }
+  return config;
+});
 export const fetchProducts = (params = {}) => API.get('/products', { params });
 export const fetchProductById = (id) => API.get(`/products/${id}`);
 export const fetchProductReviews = (id, params = {}) => API.get(`/products/${id}/reviews`, { params });
