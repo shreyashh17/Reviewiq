@@ -56,10 +56,10 @@ def import_amazon_reviews_by_asin(body: AmazonImportRequest):
         
     asin = body.asin.strip().upper()
     try:
-        product_doc, ingested_count = fetch_amazon_reviews_by_asin(asin, body.num_reviews)
+        product_doc, ingested_count = fetch_amazon_reviews_by_asin(asin, max(1, min(100, body.num_reviews or 25)))
         return {
             "status": "success",
-            "message": f"Successfully ingested {ingested_count} verified Amazon product reviews for ASIN {asin}!",
+            "message": f"Successfully ingested {ingested_count} simulated Amazon catalog sample reviews for ASIN {asin}!",
             "product": product_doc,
             "ingested_count": ingested_count
         }
