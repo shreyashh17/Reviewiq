@@ -14,7 +14,7 @@ AMAZON_CATALOG_DATA = {
         "price": 134900,
         "amazon_url": "https://www.amazon.in/dp/B0CHX1W1XY",
         "image_url": "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=600&auto=format&fit=crop&q=80",
-        "description": "Amazon Verified Item: Forged in titanium and featuring the groundbreaking A17 Pro chip, customizable Action button, and 48MP main camera system.",
+        "description": "Sample catalog item: Forged in titanium and featuring the groundbreaking A17 Pro chip, customizable Action button, and 48MP main camera system.",
         "sample_reviews": [
             ("The titanium design feels noticeably lighter in hand compared to 14 Pro. A17 Pro chip plays Genshin Impact at constant 60fps with zero stutter. Action button is super convenient for flashlight.", "Positive", 5.0, True),
             ("Camera portrait mode clarity and color reproduction are top notch. However, battery life drains slightly faster when recording 4K 60fps video.", "Positive", 4.0, True),
@@ -31,7 +31,7 @@ AMAZON_CATALOG_DATA = {
         "price": 129999,
         "amazon_url": "https://www.amazon.in/dp/B0CX23V6X5",
         "image_url": "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600&auto=format&fit=crop&q=80",
-        "description": "Amazon Verified Item: Galaxy AI capabilities, 200MP Quad Tele camera system, Snapdragon 8 Gen 3 for Galaxy, and built-in S Pen.",
+        "description": "Sample catalog item: Galaxy AI capabilities, 200MP Quad Tele camera system, Snapdragon 8 Gen 3 for Galaxy, and built-in S Pen.",
         "sample_reviews": [
             ("Galaxy AI Live Translate and Circle to Search are truly useful features! 200MP camera produces stunning detail and battery easily lasts 1.5 days.", "Positive", 5.0, True),
             ("Display anti-reflective coating is incredible under outdoor glare. S Pen precision is sharp for sketching.", "Positive", 5.0, True),
@@ -48,7 +48,7 @@ AMAZON_CATALOG_DATA = {
         "price": 134900,
         "amazon_url": "https://www.amazon.in/dp/B0BTNWV9L8",
         "image_url": "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&auto=format&fit=crop&q=80",
-        "description": "Amazon Verified Item: M3 chip with 8-core CPU and 10-core GPU, 15.3-inch Liquid Retina Display, 18-hour battery life.",
+        "description": "Sample catalog item: M3 chip with 8-core CPU and 10-core GPU, 15.3-inch Liquid Retina Display, 18-hour battery life.",
         "sample_reviews": [
             ("M3 chip handles Xcode compilation and 4K video rendering silently without fan noise. Battery lasts a full 16 hours of continuous coding.", "Positive", 5.0, True),
             ("15-inch screen space is perfect for multitasking. Speakers are loud and crisp with deep bass.", "Positive", 5.0, True),
@@ -64,7 +64,7 @@ AMAZON_CATALOG_DATA = {
         "price": 29990,
         "amazon_url": "https://www.amazon.in/dp/B09X5P2GWB",
         "image_url": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop&q=80",
-        "description": "Amazon Verified Item: Auto NC Optimizer, 8 microphones for noise cancellation, crystal clear hands-free calling, 30h battery.",
+        "description": "Sample catalog item: Auto NC Optimizer, 8 microphones for noise cancellation, crystal clear hands-free calling, 30h battery.",
         "sample_reviews": [
             ("Best Active Noise Cancellation ANC on Amazon hands down! Completely silences airplane engine hum and ambient office noise.", "Positive", 5.0, True),
             ("Soundstage is wide with rich bass and clear vocals. 30-hour battery life easily lasts a full week of commuting.", "Positive", 5.0, True),
@@ -80,7 +80,7 @@ AMAZON_CATALOG_DATA = {
         "price": 44900,
         "amazon_url": "https://www.amazon.in/dp/B0CHWR1C6Z",
         "image_url": "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=600&auto=format&fit=crop&q=80",
-        "description": "Amazon Verified Item: S9 SiP with Double Tap gesture control, 2000 nits Always-On Retina display, ECG & Blood Oxygen sensors.",
+        "description": "Sample catalog item: S9 SiP with Double Tap gesture control, 2000 nits Always-On Retina display, ECG & Blood Oxygen sensors.",
         "sample_reviews": [
             ("Double Tap gesture is magical when your hands are full! Display is super bright outdoors at 2000 nits.", "Positive", 5.0, True),
             ("Heart rate and sleep tracking accuracy match clinical sensors. Seamless iPhone ecosystem integration.", "Positive", 5.0, True),
@@ -110,7 +110,7 @@ def fetch_amazon_reviews_by_asin(asin: str, num_reviews: int = 25):
             "price": 49999,
             "amazon_url": f"https://www.amazon.in/dp/{clean_asin}",
             "image_url": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&auto=format&fit=crop&q=80",
-            "description": f"Amazon Verified Item parsed under ASIN {clean_asin}.",
+            "description": f"Sample catalog item parsed under ASIN {clean_asin}.",
             "sample_reviews": [
                 ("Great build quality, fast performance and sharp camera. Highly recommended Amazon purchase!", "Positive", 5.0, True),
                 ("Decent battery backup and clear audio speakers. Value for money.", "Positive", 4.0, True),
@@ -151,8 +151,8 @@ def fetch_amazon_reviews_by_asin(asin: str, num_reviews: int = 25):
             "confidence": sent_res["confidence"],
             "aspects": aspects,
             "review_date": rev_date,
-            "verified_purchase": verified,
-            "source": "Amazon Verified Reviews API",
+            "verified_purchase": False,
+            "source": "Simulated Amazon catalog reviews",
             "user_name": f"Amazon_Reviewer_{random.randint(1000, 9999)}"
         }
         reviews_list.append(rev_obj)
@@ -182,7 +182,7 @@ def fetch_amazon_reviews_by_asin(asin: str, num_reviews: int = 25):
         "reliability_score": agg["reliability_score"],
         "suspicious_count": agg["suspicious_count"],
         "score_breakdown": agg["score_breakdown"],
-        "source": "Amazon Product Reviews API"
+        "source": "Simulated Amazon catalog reviews"
     }
     
     # Store to database
