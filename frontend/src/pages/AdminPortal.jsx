@@ -158,6 +158,10 @@ export default function AdminPortal() {
   return (
     <div className="space-y-8 pb-16 font-mono text-xs">
       
+      <div className="editorial-card p-4 rounded">
+        <label className="block mb-2">Administrator key (required for changes on hosted deployments)</label>
+        <input type="password" autoComplete="off" className="w-full bg-[#121216] border border-[#25252B] p-2 rounded" defaultValue={sessionStorage.getItem('reviewiq_admin_key') || ''} onChange={e => sessionStorage.setItem('reviewiq_admin_key', e.target.value)} />
+      </div>
       {/* Header */}
       <div className="editorial-card p-6 md:p-8 rounded border border-[#C7FF3D]/40 space-y-3">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -186,12 +190,12 @@ export default function AdminPortal() {
         <div className="flex items-center gap-2">
           <ShoppingBag className="w-5 h-5 text-[#C7FF3D]" />
           <h3 className="font-display text-lg font-bold text-[#F5F2EA] uppercase">
-            AMAZON API VERIFIED REVIEWS INGESTION
+            AMAZON CATALOG SAMPLE REVIEWS
           </h3>
         </div>
 
         <p className="text-[#8B8B93] text-xs">
-          Fetch and decode authentic Amazon product reviews by entering an Amazon ASIN or selecting a catalog item below.
+          Analyze simulated sample reviews by entering an ASIN. This does not fetch live Amazon customer reviews.
         </p>
 
         {/* Quick Quick ASIN Chips */}
